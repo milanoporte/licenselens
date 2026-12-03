@@ -74,3 +74,11 @@ The project name and source URLs are always editable. Manual source URLs must be
 ## Phase E1 safety boundary
 
 Local validation and browser smoke testing use mocked injected providers and never submit a contract write or request a transaction signature. A real write occurs only when a user explicitly presses an enabled Create Check or Run Consensus button and approves it in their wallet.
+
+## Intelligent Contract
+
+The `LicenseConsistency` contract lives in [`contracts/`](./contracts/README.md):
+readable source, state design, consensus rules, and the two verified checks
+(MATERIAL_CONFLICT and CONSISTENT) are documented there.
+
+Studio Dev (chain 61997): `0x0B405cbA29b1e038e2D9CBE431ee5C7Fc4f37c0d`
