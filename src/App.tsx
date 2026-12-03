@@ -45,14 +45,14 @@ function ResultCard({ result }: { result: NormalizedLicenseCheck }) {
 function App() {
   const wallet = useWallet();
   const workflow = useLicenseWorkflow();
-  const [repositoryUrl, setRepositoryUrl] = useState("https://github.com/milanoporte/offertermscheck");
+  const [repositoryUrl, setRepositoryUrl] = useState("https://github.com/lobehub/lobehub");
   const [projectName, setProjectName] = useState("");
   const [branch, setBranch] = useState("");
   const [representationUrl, setRepresentationUrl] = useState("");
   const [licenseUrl, setLicenseUrl] = useState("");
   const [discovering, setDiscovering] = useState(false);
   const [discoveryError, setDiscoveryError] = useState<string>();
-  const [checkId, setCheckId] = useState("licenseconsistency-final-conflict-001");
+  const [checkId, setCheckId] = useState("ll-lobehub-pkg-20261204");
   const representationFingerprint = useFingerprint(representationUrl);
   const licenseFingerprint = useFingerprint(licenseUrl);
   const read = useReadCheck();
@@ -96,7 +96,7 @@ function App() {
     <p className="wallet-status"><span className="status-dot" />{
       wallet.status === "unavailable" ? "No injected wallet detected" :
       wallet.status === "disconnected" ? "Wallet detected · not connected" :
-      `${wallet.account ? shortenAddress(wallet.account) : "Wallet connected"} · ${wallet.status === "wrong-network" ? `wrong network (${wallet.chainId ?? "unknown"})` : `Studionet ${CONFIG.chainId}`}`
+      `${wallet.account ? shortenAddress(wallet.account) : "Wallet connected"} · ${wallet.status === "wrong-network" ? `wrong network (${wallet.chainId ?? "unknown"})` : `${CONFIG.networkName} ${CONFIG.chainId}`}`
     }</p>
 
     <section>
@@ -124,6 +124,10 @@ function App() {
         <label htmlFor="check-id">Check ID</label>
         <div className="inline"><input id="check-id" maxLength={128} onChange={(event) => setCheckId(event.target.value)} value={checkId} /><button disabled={read.loading}>{read.loading ? "Reading…" : "Read Check"}</button></div>
       </form>
+      <p className="examples">Verified examples:{" "}
+        <button className="text-button" onClick={() => setCheckId("ll-lobehub-pkg-20261204")} type="button">lobehub/lobehub · MATERIAL_CONFLICT</button>
+        <button className="text-button" onClick={() => setCheckId("ll-llamacpp-readme-20261204")} type="button">ggml-org/llama.cpp · CONSISTENT</button>
+      </p>
       {read.error ? <p className="error" role="alert">{read.error}</p> : null}
       {read.result ? <ResultCard result={read.result} /> : null}
     </section>
@@ -132,15 +136,15 @@ function App() {
       <div className="section-heading"><div><p className="step">03 · PHASE E1</p><h2>Transaction lifecycle</h2></div><p>Explicit wallet actions only</p></div>
       <div className="wallet-actions">
         {wallet.status === "disconnected" ? <button disabled={wallet.busy} onClick={() => void wallet.connect()} type="button">{wallet.busy ? "Connecting…" : "Connect wallet"}</button> : null}
-        {wallet.status === "wrong-network" ? <button disabled={wallet.busy} onClick={() => void wallet.switchNetwork()} type="button">Add / Switch to Studionet</button> : null}
-        <span>{wallet.status === "ready" ? `Ready · ${shortenAddress(wallet.account!)}` : "A connected Studionet account is required for writes."}</span>
+        {wallet.status === "wrong-network" ? <button disabled={wallet.busy} onClick={() => void wallet.switchNetwork()} type="button">Add / Switch to {CONFIG.networkName}</button> : null}
+        <span>{wallet.status === "ready" ? `Ready · ${shortenAddress(wallet.account!)}` : "A connected {CONFIG.networkName} account is required for writes."}</span>
       </div>
       {wallet.error ? <p className="error">Wallet: {wallet.error}</p> : null}
       <div className="check-id-box"><div><span>Generated check ID</span><strong>{workflow.checkId}</strong></div><button className="secondary" disabled={frozen || workflow.pending} onClick={workflow.regenerate} type="button">Regenerate</button></div>
       <div className="confirmation">
         <h3>Confirm create input</h3>
         <dl>
-          <div><dt>Account</dt><dd>{wallet.account ?? "Connect wallet"}</dd></div><div><dt>Network</dt><dd>Studionet · {CONFIG.chainId}</dd></div>
+          <div><dt>Account</dt><dd>{wallet.account ?? "Connect wallet"}</dd></div><div><dt>Network</dt><dd>{CONFIG.networkName} · {CONFIG.chainId}</dd></div>
           <div><dt>Check ID</dt><dd>{workflow.checkId}</dd></div><div><dt>Project</dt><dd>{(workflow.input?.projectName ?? projectName) || "—"}</dd></div>
           <div><dt>Representation URL</dt><dd>{(workflow.input?.representationUrl ?? representationUrl) || "—"}</dd></div><div><dt>Representation fingerprint</dt><dd>{(workflow.input?.representationFingerprint ?? representationFingerprint) || "—"}</dd></div>
           <div><dt>License URL</dt><dd>{(workflow.input?.licenseUrl ?? licenseUrl) || "—"}</dd></div><div><dt>License fingerprint</dt><dd>{(workflow.input?.licenseFingerprint ?? licenseFingerprint) || "—"}</dd></div>
