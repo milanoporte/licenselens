@@ -82,3 +82,11 @@ readable source, state design, consensus rules, and the two verified checks
 (MATERIAL_CONFLICT and CONSISTENT) are documented there.
 
 Studio Dev (chain 61997): `0x0B405cbA29b1e038e2D9CBE431ee5C7Fc4f37c0d`
+
+## Read-only comparison reports
+
+Section 04 compares up to ten existing check IDs with sequential LATEST_FINAL reads. It preserves input order and per-record errors, validates returned IDs, and never connects a wallet or sends transactions. Load the example IDs and build a report to compare the verified conflict and consistent control side by side.
+
+Download JSON for normalized records, raw diagnostic fields, timestamp and network/contract provenance. CSV includes status, outcome, reason, conflict categories, summary and errors; spreadsheet formula prefixes are neutralized. Shared links include check IDs, chain and contract, not result contents. Recipients must explicitly build the report to fetch current finalized state. Exports are unsigned snapshots, not immutable proofs, and URL fingerprints are not content hashes. No legal advice.
+
+Validation: `npm test` and `npm run build`. The report regression suite covers empty/oversized input, deduplication, network binding, partial errors, identity mismatches, bigint export, CSV injection and preservation of safe hyphenated IDs.

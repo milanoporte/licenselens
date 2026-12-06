@@ -27,7 +27,7 @@ describe("direct EIP-1193 wallet behavior", () => {
     expect(request).not.toHaveBeenCalledWith(expect.objectContaining({ method: "eth_requestAccounts" })); cleanup();
   });
   it("detects Studionet and wrong networks case-insensitively", () => {
-    expect(isStudionet("0xF22F")).toBe(true); expect(isStudionet("0xf22f")).toBe(true); expect(isStudionet("0x1")).toBe(false);
+    expect(isStudionet("0xF22D")).toBe(true); expect(isStudionet("0xf22d")).toBe(true); expect(isStudionet("0xF22F")).toBe(false); expect(isStudionet("0x1")).toBe(false);
     expect(walletStatus({ request: vi.fn() }, { account: "0x1111111111111111111111111111111111111111", chainId: "0x1", disconnected: false })).toBe("wrong-network");
   });
   it("switches to an existing chain", async () => {

@@ -5,6 +5,7 @@ import type { NormalizedLicenseCheck } from "./types";
 import { useReadCheck } from "./contract/useReadCheck";
 import { useWallet } from "./wallet/wallet";
 import { useLicenseWorkflow } from "./workflow/useLicenseWorkflow";
+import { ReportPanel } from "./reports/ReportPanel";
 import { isCreator } from "./workflow/model";
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -164,6 +165,7 @@ function App() {
       {workflow.result?.check.status === "COMPLETED" ? <ResultCard result={workflow.result} /> : null}
       <button className="text-button" disabled={workflow.pending} onClick={workflow.clear} type="button">Clear local session</button>
     </section>
+    <ReportPanel />
     <footer><span>LicenseLens · Phase E1</span><span>Standalone contract consumer · no backend</span></footer>
   </main>;
 }
